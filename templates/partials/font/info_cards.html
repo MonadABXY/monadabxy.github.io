@@ -38,7 +38,7 @@
     <h2>라이선스</h2>
     <p>
       <strong>{{ page.title }}</strong>는
-      <a href="https://openfontlicense.org/" target="_blank" class="accent-link">SIL 오픈 폰트 라이선스 1.1</a> 하에 배포됩니다.
+      <a href="https://openfontlicense.org/" target="_blank" rel="noopener noreferrer" class="accent-link">SIL 오픈 폰트 라이선스 1.1</a> 하에 배포됩니다.
     </p>
     <p>
       개인 및 기업 사용자를 포함한 누구나 자유롭게 사용, 수정 및 재배포할 수 있습니다.<br />
@@ -48,11 +48,11 @@
     {% if page.extra.ofl_url is defined or page.extra.ofl_ko_url is defined %}
     <ul class="license-links">
       {% if page.extra.ofl_url is defined %}
-      <li><a href="{{ page.extra.ofl_url }}" target="_blank" class="accent-link">OFL 1.1 원문</a></li>
+      <li><a href="{{ page.extra.ofl_url }}" target="_blank" rel="noopener noreferrer" class="accent-link">OFL 1.1 원문</a></li>
       {% endif %}
       
       {% if page.extra.ofl_ko_url is defined %}
-      <li><a href="{{ page.extra.ofl_ko_url }}" target="_blank" class="accent-link">OFL 1.1 한국어 번역</a></li>
+      <li><a href="{{ page.extra.ofl_ko_url }}" target="_blank" rel="noopener noreferrer" class="accent-link">OFL 1.1 한국어 번역</a></li>
       {% endif %}
     </ul>
     {% endif %}

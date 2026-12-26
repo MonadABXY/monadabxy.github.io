@@ -19,8 +19,6 @@ html {
 
 body {
   min-height: 100vh;
-  height: 100vh;
-  overflow: hidden;
 
   font-family:
     "Pretendard",
@@ -33,12 +31,35 @@ body {
   color: var(--text-main);
   background: var(--body-background);
   background-attachment: fixed;
+  caret-color: var(--accent);
 
   &.theme-transition {
     transition:
       background 0.3s,
       color 0.3s;
   }
+}
+
+::selection {
+  background: rgba(var(--accent-rgb), 0.28);
+  color: var(--text-main);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Global Font Modes */
@@ -81,4 +102,33 @@ pre * {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view,
+  .settings__menu {
+    animation: none;
+  }
+
+  .logo-image,
+  .card,
+  .card__icon,
+  .post-card,
+  .settings__toggle,
+  .settings__btn,
+  .font-more__card,
+  .glyph-browser__toggle {
+    transition: none;
+  }
+
+  .logo-image:hover,
+  .card:hover,
+  .card:hover .card__icon,
+  .post-card:hover,
+  .settings__toggle:hover,
+  .settings__btn.active,
+  .font-more__card:hover,
+  .glyph-browser__toggle:hover {
+    transform: none;
+  }
 }

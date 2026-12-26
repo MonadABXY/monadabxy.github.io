@@ -43,7 +43,7 @@
 
     .btn-main {
       background: var(--accent);
-      color: #fff;
+      color: var(--accent-contrast);
     }
     .btn-sub {
       border: 2px solid var(--accent);
@@ -193,21 +193,20 @@
   min-height: 320px;
 
   background: transparent;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+  padding: 6px;
 
   color: var(--text-main);
   font-size: 24px;
   line-height: 1.25;
   resize: vertical;
-  outline: none;
   box-shadow: none;
-  transition: none;
+  transition: border-color 0.15s ease;
 }
 
-#font-textarea:focus {
-  border-color: transparent;
+#font-textarea:focus-visible {
+  border-color: var(--accent);
 }
 
 .toggle-buttons {
@@ -233,9 +232,8 @@
 
     &.active {
       background: var(--accent);
-      color: #000;
+      color: var(--accent-contrast);
       border-color: var(--accent);
-      box-shadow: 0 4px 15px rgba(var(--accent-rgb), 0.3);
     }
   }
 }
@@ -287,6 +285,14 @@
     color: var(--accent-red);
     font-weight: bold;
   }
+
+  .post-content table {
+    margin: 1.5rem 0 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
 }
 
 .code-box {
@@ -333,17 +339,18 @@
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  outline: none;
-  transition: all 0.2s ease;
-  &:focus,
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+  &:focus-visible,
   &:hover {
     border-color: var(--accent);
     background: rgba(var(--accent-rgb), 0.05);
   }
 
   option {
-    background: #1e1e20;
-    color: #fff;
+    background: var(--bg-main);
+    color: var(--text-main);
   }
 }
 
@@ -374,34 +381,7 @@
   }
 }
 
-/* 5. Survey */
-
-.font-survey {
-  margin-bottom: 50px;
-}
-
-.font-survey__title {
-  margin-top: 0;
-}
-
-.font-survey__frame {
-  display: block;
-  width: 100%;
-  min-height: 930px;
-  margin: 0;
-
-  background: var(--card-bg);
-  border: 0;
-  border-radius: $radius-md;
-}
-
-@media (max-width: $bp-mobile) {
-  .font-survey__frame {
-    min-height: 980px;
-  }
-}
-
-/* 6. Related fonts */
+/* 5. Related fonts */
 
 .font-more {
   margin: 3.5rem 0 2rem;
@@ -473,7 +453,7 @@
   }
 }
 
-/* 7. Font inheritance helpers */
+/* 6. Font inheritance helpers */
 
 .container--font {
   p,
@@ -491,7 +471,7 @@
   }
 }
 
-/* 8. Glyph browser */
+/* 7. Glyph browser */
 
 .glyph-browser {
   margin-bottom: 50px;
@@ -561,7 +541,7 @@
 
 .glyph-browser__tab.active,
 .glyph-browser__filter.active {
-  color: #000;
+  color: var(--accent-contrast);
   background: var(--accent);
   border-color: var(--accent);
 }

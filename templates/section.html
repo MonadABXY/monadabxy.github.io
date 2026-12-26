@@ -1,6 +1,6 @@
-{% extends "base.html" %} {% block title %}{{ section.title }}{% endblock %} {% block nav_class %}bottom-nav--content{% endblock %} {% block content %}
+{% extends "base.html" %} {% block title %}{{ section.title }}{% endblock %} {% block content %}
 <div class="container">
-  <h1 class="section-title">{{ section.title }}</h1>
+  <h1 class="section-title section-title--center">{{ section.title }}</h1>
   <div class="post-grid">
     {% for page in section.pages %}{% if page.extra.hidden %}{% continue %}{% endif %}
     {% set card_url = page.permalink %}
@@ -10,7 +10,7 @@
     {% set card_url = page.extra.wasm_src %}
     {% endif %}
     <a
-      class="post-card"
+      class="post-card{% if not page.extra.thumbnail %} post-card--text-only{% endif %}"
       href="{{ card_url | safe }}"
       {% if page.extra.open_in_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
     >
@@ -23,13 +23,15 @@
       <div class="post-card__img {% if thumbnail_fit == 'contain' %}post-card__img--contain{% endif %}">
         <img src="{{ thumbnail_url | safe }}" alt="" loading="lazy" />
       </div>
-      {% else %}
-      <div class="post-card__img post-card__img--empty"></div>
       {% endif %}
 
       <div class="post-card__info">
-        <h3 class="post-card__title">{{ page.title }}</h3>
-        <p class="post-card__desc">{{ page.description | default(value="설명이 없습니다.") }}</p>
+        <h2 class="post-card__title">{{ page.title }}</h2>
+        {% if page.description %}
+        <p class="post-card__desc">{{ page.description }}</p>
+        {% elif page.date %}
+        <p class="post-card__meta">{{ page.date | date(format="%Y-%m-%d") }}</p>
+        {% endif %}
       </div>
     </a>
     {% endfor %}

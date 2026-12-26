@@ -2,9 +2,8 @@
 
 {% block title %}{{ page.title }}{% endblock %}
 
-{% block nav_class %}bottom-nav--content{% endblock %}
-
 {% block extra_head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firacode@6.2.0/distr/fira_code.css" />
 {% if page.extra.has_math %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>

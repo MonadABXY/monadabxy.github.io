@@ -1,15 +1,21 @@
 {% if page.extra.glyph_data_path is defined or page.extra.emoji_data_path is defined %}
 <section class="glyph-browser">
-  <button id="glyph-browser-toggle" class="glyph-browser__toggle" type="button">{% if page.extra.emoji_data_path is defined %}글리프 및 이모지 목록{% else %}문자 목록{% endif %} 펼치기 ▼</button>
+  <button
+    id="glyph-browser-toggle"
+    class="glyph-browser__toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="glyph-browser-content"
+  >{% if page.extra.emoji_data_path is defined %}글리프 및 이모지 목록{% else %}문자 목록{% endif %} 펼치기 ▼</button>
 
   <div id="glyph-browser-content" class="glyph-browser__content" hidden>
-    <div class="glyph-browser__tabs">
+    <div class="glyph-browser__tabs" role="tablist" aria-label="문자 목록 탭">
       {% if page.extra.glyph_data_path is defined %}
-      <button class="glyph-browser__tab active" type="button" data-tab="glyphs">모든 글리프</button>
+      <button class="glyph-browser__tab active" type="button" role="tab" aria-selected="true" data-tab="glyphs">모든 글리프</button>
       {% endif %}
       
       {% if page.extra.emoji_data_path is defined %}
-      <button class="glyph-browser__tab {% if page.extra.glyph_data_path is not defined %}active{% endif %}" type="button" data-tab="emoji">
+      <button class="glyph-browser__tab {% if page.extra.glyph_data_path is not defined %}active{% endif %}" type="button" role="tab" aria-selected="{% if page.extra.glyph_data_path is not defined %}true{% else %}false{% endif %}" data-tab="emoji">
         모든 이모지
       </button>
       {% endif %}
@@ -32,7 +38,8 @@
     {% if page.extra.emoji_data_path is defined %}
     <section id="emoji-panel" class="glyph-browser__panel {% if page.extra.glyph_data_path is not defined %}active{% endif %}">
       <div class="glyph-browser__toolbar">
-        <select id="emoji-group" class="zola-select"></select>
+        <label for="emoji-group" class="sr-only">이모지 그룹 필터</label>
+        <select id="emoji-group" class="zola-select" aria-label="이모지 그룹 필터"></select>
       </div>
 
       <div id="emoji-content" class="glyph-browser__result"></div>

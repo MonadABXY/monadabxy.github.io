@@ -1,26 +1,27 @@
 {% extends "base.html" %}
 {% block title %}{{ section.title }}{% endblock %}
-{% block nav_class %}bottom-nav--content{% endblock %}
 {% block content %}
 <div class="container">
   <h1 class="section-title section-title--center">{{ section.title }}</h1>
   <div class="post-grid">
     {% for page in section.pages %}
-    <div
+    <a
       class="post-card"
+      href="{{ page.permalink | safe }}"
       style="font-family: '{{ page.extra.font_family | default(value='sans-serif') }}';"
-      onclick="location.href='{{ page.permalink | safe }}';"
     >
       <div class="post-card__img font-preview-box post-card__img--empty">
         <span>{{ page.extra.preview_text | default(value=page.title) }}</span>
       </div>
       <div class="post-card__info">
         <div class="post-card__header">
-          <h3 class="post-card__title">{{ page.title }}</h3>
+          <h2 class="post-card__title">{{ page.title }}</h2>
         </div>
-        <p class="post-card__desc">{{ page.description | default(value="설명이 없습니다.") }}</p>
+        {% if page.description %}
+        <p class="post-card__desc">{{ page.description }}</p>
+        {% endif %}
       </div>
-    </div>
+    </a>
     {% endfor %}
   </div>
 </div>

@@ -17,7 +17,7 @@
     {% if page is defined %}
     <meta property="og:title" content="{{ page.title }}" />
     <meta property="og:url" content="{{ page.permalink | safe }}" />
-    {% elif section is defined %}
+    {% elif section is defined and section.title %}
     <meta property="og:title" content="{{ section.title }}" />
     <meta property="og:url" content="{{ section.permalink | safe }}" />
     {% else %}
@@ -30,18 +30,21 @@
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta id="meta-theme-color" name="theme-color" content="#1e1e2e" />
 
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/mona.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" />
     <link rel="stylesheet" href="{{ get_url(path='main.css') }}" />
 
     {% block extra_head %}{% endblock %}
 
-    <script defer src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/elasticlunr/0.9.6/elasticlunr.min.js"></script>
 
     <script>
       (function () {
@@ -51,6 +54,9 @@
         if (theme !== "light") classes.push(theme + "-mode");
         if (font === "pixel") classes.push("pixel-mode");
         document.documentElement.className = classes.join(" ");
+        const themeColors = { light: "#eff1f5", dark: "#1e1e2e", mona: "#0a0b99" };
+        const metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) metaTheme.setAttribute("content", themeColors[theme] || "#1e1e2e");
       })();
     </script>
   </head>
@@ -58,76 +64,59 @@
   <body
     class="{% if config.extra.theme_mode != 'light' %}{{ config.extra.theme_mode }}-mode{% endif %} {% if config.extra.font_mode == 'pixel' %}pixel-mode{% endif %}"
   >
-    <nav class="topbar">
-      <div class="topbar__user">
+    <header class="topbar">
+      <a href="/" class="topbar__user" aria-label="Monad ABXY 홈으로 이동">
         {% set profile_url = get_url(path=config.extra.profile_pic_path | default(value="images/default-profile.png")) %}
-        <a href="/" class="topbar__profile" style="background-image: url('{{ profile_url }}');"></a>
+        <span class="topbar__profile" style="background-image: url('{{ profile_url }}');"></span>
         <div class="topbar__titles">
           <strong class="topbar__title">Monad ABXY</strong>
           <span class="topbar__subtitle">{{ config.extra.user_name | default(value="USER") }}</span>
         </div>
-      </div>
+      </a>
 
       <div class="topbar__status">
         <div class="settings">
-          <button class="settings__toggle" onclick="toggleSettingsMenu(event)">
-            <i data-lucide="settings"></i>
+          <button
+            id="settings-toggle-btn"
+            type="button"
+            class="settings__toggle"
+            aria-label="설정 열기"
+            aria-expanded="false"
+            aria-controls="settings-dropdown"
+            onclick="toggleSettingsMenu(event)"
+          >
+            <i data-lucide="settings" aria-hidden="true"></i>
           </button>
-          <div id="settings-dropdown" class="settings__menu">
+          <div id="settings-dropdown" class="settings__menu" role="region" aria-label="화면 설정">
             <div class="settings__row">
               <span class="settings__label">테마</span>
-              <div class="settings__toggles">
-                <button id="btn-light" class="settings__btn" onclick="setTheme('light')">
-                  <i data-lucide="sun"></i>
+              <div class="settings__toggles" role="group" aria-label="테마 선택">
+                <button id="btn-light" type="button" class="settings__btn" aria-label="라이트 테마" title="라이트 테마" aria-pressed="false" onclick="setTheme('light')">
+                  <i data-lucide="sun" aria-hidden="true"></i>
                 </button>
-                <button id="btn-dark" class="settings__btn" onclick="setTheme('dark')">
-                  <i data-lucide="moon"></i>
+                <button id="btn-dark" type="button" class="settings__btn" aria-label="다크 테마" title="다크 테마" aria-pressed="false" onclick="setTheme('dark')">
+                  <i data-lucide="moon" aria-hidden="true"></i>
                 </button>
-                <button id="btn-mona" class="settings__btn" onclick="setTheme('mona')">
-                  <i data-lucide="sparkles"></i>
+                <button id="btn-mona" type="button" class="settings__btn" aria-label="모나 테마" title="모나 테마" aria-pressed="false" onclick="setTheme('mona')">
+                  <i data-lucide="sparkles" aria-hidden="true"></i>
                 </button>
               </div>
             </div>
             <div class="settings__row">
               <span class="settings__label">폰트</span>
-              <div class="settings__toggles">
-                <button id="btn-normal" class="settings__btn" onclick="setFont('normal')">Aa</button>
-                <button id="btn-pixel" class="settings__btn" onclick="setFont('pixel')">Px</button>
+              <div class="settings__toggles" role="group" aria-label="폰트 선택">
+                <button id="btn-normal" type="button" class="settings__btn" aria-label="기본 폰트" title="기본 폰트" aria-pressed="false" onclick="setFont('normal')">Aa</button>
+                <button id="btn-pixel" type="button" class="settings__btn" aria-label="픽셀 폰트" title="픽셀 폰트" aria-pressed="false" onclick="setFont('pixel')">Px</button>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </nav>
+    </header>
 
     <main class="view">{% block content %}{% endblock content %}</main>
 
-    <nav id="global-nav" class="bottom-nav {% block nav_class %}bottom-nav--home{% endblock %}">
-      <div class="bottom-nav__btn" onclick="openSearch()">
-        <i data-lucide="search"></i>
-        검색
-      </div>
-      <div class="bottom-nav__btn" onclick="location.href = '/'">
-        <i data-lucide="home"></i>
-        홈
-      </div>
-      <div class="bottom-nav__btn" onclick="history.back()">
-        <i data-lucide="corner-down-left"></i>
-        뒤로
-      </div>
-    </nav>
-
-    <div id="search-modal" class="search-modal">
-      <div class="search-modal__content">
-        <input type="text" id="search-input" class="search-modal__input" placeholder="검색어를 입력하세요..." />
-        <div id="search-results" class="search-modal__results"></div>
-        <button class="search-modal__close" onclick="closeSearch()">닫기 (Esc)</button>
-      </div>
-    </div>
-
     <script>
-      let searchIndex;
-
       function updateSettingsUI() {
         const defaultTheme = "{{ config.extra.theme_mode | default(value='light') }}";
         const defaultFont = "{{ config.extra.font_mode | default(value='normal') }}";
@@ -153,10 +142,23 @@
 
         document.querySelectorAll(".settings__btn").forEach((btn) => {
           btn.classList.remove("active");
+          btn.setAttribute("aria-pressed", "false");
         });
 
-        document.getElementById("btn-" + theme)?.classList.add("active");
-        document.getElementById("btn-" + font)?.classList.add("active");
+        const activeThemeBtn = document.getElementById("btn-" + theme);
+        if (activeThemeBtn) {
+          activeThemeBtn.classList.add("active");
+          activeThemeBtn.setAttribute("aria-pressed", "true");
+        }
+        const activeFontBtn = document.getElementById("btn-" + font);
+        if (activeFontBtn) {
+          activeFontBtn.classList.add("active");
+          activeFontBtn.setAttribute("aria-pressed", "true");
+        }
+
+        const themeColors = { light: "#eff1f5", dark: "#1e1e2e", mona: "#0a0b99" };
+        const metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) metaTheme.setAttribute("content", themeColors[theme] || "#1e1e2e");
       }
 
       function setTheme(mode) {
@@ -167,76 +169,18 @@
         localStorage.setItem("font", style);
         updateSettingsUI();
       }
+      function closeSettingsMenu() {
+        const menu = document.getElementById("settings-dropdown");
+        const toggleBtn = document.getElementById("settings-toggle-btn");
+        if (menu) menu.classList.remove("show");
+        if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
+      }
       function toggleSettingsMenu(e) {
         e.stopPropagation();
-        document.getElementById("settings-dropdown").classList.toggle("show");
-      }
-
-      function executeSearch() {
-        const input = document.getElementById("search-input");
-        const query = input.value.trim();
-        const resultsContainer = document.getElementById("search-results");
-
-        resultsContainer.innerHTML = "";
-
-        if (!searchIndex || query.length < 1) return;
-
-        const results = searchIndex.search(query, {
-          fields: { title: { boost: 3 }, body: { boost: 1 } },
-          bool: "OR",
-          expand: true,
-        });
-
-        results.forEach((result) => {
-          const doc = searchIndex.documentStore.getDoc(result.ref);
-          const div = document.createElement("div");
-          div.className = "search-result-item";
-          div.innerHTML = `
-      <div class="search-result-item__title">${doc.title}</div>
-      <div class="search-result-item__excerpt">${doc.description || ""}</div>
-    `;
-          div.onclick = () => {
-            location.href = doc.id || result.ref;
-          };
-          resultsContainer.appendChild(div);
-        });
-      }
-
-      async function openSearch() {
-        const modal = document.getElementById("search-modal");
-        modal.classList.add("show");
-        const input = document.getElementById("search-input");
-        input.focus();
-
-        if (!searchIndex) {
-          try {
-            const indexPath = "{{ get_url(path='search_index.ko.json') | safe }}";
-            const response = await fetch(indexPath);
-            const data = await response.json();
-
-            ["trimmer-ko", "stopWordFilter-ko", "stemmer-ko"].forEach((fn) => {
-              elasticlunr.Pipeline.registerFunction((args) => args, fn);
-            });
-
-            searchIndex = elasticlunr.Index.load(data);
-
-            if (input.value.trim().length >= 1) {
-              executeSearch();
-            }
-          } catch (err) {
-            console.error("검색 로드 실패:", err);
-          }
-        } else {
-          if (input.value.trim().length >= 1) {
-            executeSearch();
-          }
-        }
-      }
-
-      document.getElementById("search-input").addEventListener("input", executeSearch);
-
-      function closeSearch() {
-        document.getElementById("search-modal").classList.remove("show");
+        const menu = document.getElementById("settings-dropdown");
+        const toggleBtn = document.getElementById("settings-toggle-btn");
+        const isOpen = menu.classList.toggle("show");
+        if (toggleBtn) toggleBtn.setAttribute("aria-expanded", String(isOpen));
       }
 
       const ICON_COPY = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
@@ -305,11 +249,12 @@
       });
 
       document.addEventListener("click", (e) => {
-        const menu = document.getElementById("settings-dropdown");
-        if (!e.target.closest(".settings")) menu.classList.remove("show");
+        if (!e.target.closest(".settings")) closeSettingsMenu();
       });
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeSearch();
+        if (e.key === "Escape") {
+          closeSettingsMenu();
+        }
       });
     </script>
   </body>

@@ -3,6 +3,7 @@
     <div class="tester-ui">
       {% if page.extra.variants is defined %}
       <div class="control-item">
+        <label for="input-font-family">폰트 종류</label>
         <select id="input-font-family" class="zola-select">
           {% include "partials/font/variant_options.html" %}
         </select>
@@ -10,36 +11,36 @@
       {% endif %}
 
       <div class="control-item">
-        <label>미리보기 크기 <span id="val-size">24px</span></label>
+        <label for="input-size">미리보기 크기 <span id="val-size">24px</span></label>
         <input type="range" id="input-size" min="{{ page.extra.preview_min_size | default(value=10) }}" max="100" value="24" />
       </div>
 
       {% if page.extra.has_mono_toggle is defined and page.extra.has_mono_toggle %}
       <div class="control-item">
-        <label>스타일</label>
-        <div class="toggle-buttons" id="font-width-buttons">
-          <button class="toggle-btn active" data-width="proportional">가변폭</button>
-          <button class="toggle-btn" data-width="mono">고정폭</button>
+        <label id="label-font-width">스타일</label>
+        <div class="toggle-buttons" id="font-width-buttons" role="group" aria-labelledby="label-font-width">
+          <button type="button" class="toggle-btn active" data-width="proportional" aria-pressed="true">가변폭</button>
+          <button type="button" class="toggle-btn" data-width="mono" aria-pressed="false">고정폭</button>
         </div>
       </div>
       {% endif %}
 
       {% if page.extra.has_weight_toggle is defined and page.extra.has_weight_toggle %}
       <div class="control-item">
-        <label>굵기</label>
-        <div class="toggle-buttons" id="font-weight-buttons">
-          <button class="toggle-btn active" data-weight="400">기본</button>
-          <button class="toggle-btn" data-weight="700">볼드</button>
+        <label id="label-font-weight">굵기</label>
+        <div class="toggle-buttons" id="font-weight-buttons" role="group" aria-labelledby="label-font-weight">
+          <button type="button" class="toggle-btn active" data-weight="400" aria-pressed="true">기본</button>
+          <button type="button" class="toggle-btn" data-weight="700" aria-pressed="false">볼드</button>
         </div>
       </div>
       {% endif %}
 
       {% if page.extra.font_styles is defined %}
       <div class="control-item">
-        <label>폰트 스타일</label>
-        <div class="toggle-buttons" id="font-style-buttons" role="group" aria-label="폰트 스타일">
+        <label id="label-font-style">폰트 스타일</label>
+        <div class="toggle-buttons" id="font-style-buttons" role="group" aria-labelledby="label-font-style">
           {% for style in page.extra.font_styles %}
-          <button class="toggle-btn{% if loop.first %} active{% endif %}"
+          <button type="button" class="toggle-btn{% if loop.first %} active{% endif %}"
             data-style="{{ style.id }}"
             data-family-prefix="{{ style.family_prefix }}"
             data-base-family-prefix="{{ page.extra.font_style_base_family_prefix }}"
@@ -51,20 +52,20 @@
       </div>
       {% elif page.extra.is_mona is defined and page.extra.is_mona %}
       <div class="control-item">
-        <label>폰트 스타일</label>
-        <div class="toggle-buttons" id="font-style-buttons">
-          <button class="toggle-btn active" data-style="standard">Mona</button>
-          <button class="toggle-btn" data-style="straight">MonaS</button>
+        <label id="label-font-style">폰트 스타일</label>
+        <div class="toggle-buttons" id="font-style-buttons" role="group" aria-labelledby="label-font-style">
+          <button type="button" class="toggle-btn active" data-style="standard" aria-pressed="true">Mona</button>
+          <button type="button" class="toggle-btn" data-style="straight" aria-pressed="false">MonaS</button>
         </div>
       </div>
       {% endif %}
 
       {% if page.extra.is_mona is defined and page.extra.is_mona %}
       <div class="control-item">
-        <label>이모지 스타일</label>
-        <div class="toggle-buttons" id="emoji-mode-buttons">
-          <button class="toggle-btn active" data-mode="color">컬러</button>
-          <button class="toggle-btn" data-mode="mono">흑백</button>
+        <label id="label-emoji-mode">이모지 스타일</label>
+        <div class="toggle-buttons" id="emoji-mode-buttons" role="group" aria-labelledby="label-emoji-mode">
+          <button type="button" class="toggle-btn active" data-mode="color" aria-pressed="true">컬러</button>
+          <button type="button" class="toggle-btn" data-mode="mono" aria-pressed="false">흑백</button>
         </div>
       </div>
       {% endif %}
@@ -72,7 +73,7 @@
   </div>
 
   <div class="font-tester-card__preview">
-    <textarea id="font-textarea" spellcheck="false" style="font-family: '{{ page.extra.font_family | default(value='sans-serif') }}';">
+    <textarea id="font-textarea" aria-label="폰트 미리보기 입력창" spellcheck="false" style="font-family: '{{ page.extra.font_family | default(value='sans-serif') }}';">
 {{ page.extra.sample_text | default(value="다람쥐 헌 쳇바퀴에 타고파.
 The quick brown fox jumps over the lazy dog.
 1234567890 !@#$%^&*()") | safe }}</textarea>

@@ -657,9 +657,11 @@ if (fontWeightButtons) {
 
     fontWeightButtons.querySelectorAll(".toggle-btn").forEach((button) => {
       button.classList.remove("active");
+      button.setAttribute("aria-pressed", "false");
     });
 
     btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
     currentWeight = getActiveWeight();
 
     updateFontStack();
@@ -674,9 +676,11 @@ if (fontWidthButtons) {
 
     fontWidthButtons.querySelectorAll(".toggle-btn").forEach((button) => {
       button.classList.remove("active");
+      button.setAttribute("aria-pressed", "false");
     });
 
     btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
     currentWidthStyle = getActiveWidthStyle();
 
     updateFontStack();
@@ -713,9 +717,11 @@ if (emojiButtons) {
 
     emojiButtons.querySelectorAll(".toggle-btn").forEach((button) => {
       button.classList.remove("active");
+      button.setAttribute("aria-pressed", "false");
     });
 
     btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
     currentEmojiMode = btn.dataset.mode;
 
     updateFontStack();
@@ -742,8 +748,12 @@ if (glyphFilterButtons) {
 if (browserTabs.length > 0) {
   browserTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
-      browserTabs.forEach((button) => button.classList.remove("active"));
+      browserTabs.forEach((button) => {
+        button.classList.remove("active");
+        button.setAttribute("aria-selected", "false");
+      });
       tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
 
       const key = tab.dataset.tab;
 
@@ -758,6 +768,7 @@ if (glyphToggle && glyphBrowserContent) {
     const willOpen = glyphBrowserContent.hidden;
 
     glyphBrowserContent.hidden = !willOpen;
+    glyphToggle.setAttribute("aria-expanded", String(willOpen));
 
     if (willOpen) {
       await loadBrowseData();

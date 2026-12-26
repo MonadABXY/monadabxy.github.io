@@ -8,25 +8,25 @@
 </div>
 
 <div class="card-grid">
-  <div class="card" onclick="location.href = 'notes/'">
-    <div class="card__icon">
+  <a class="card" href="{{ get_url(path='notes/') }}">
+    <span class="card__icon" aria-hidden="true">
       <i data-lucide="book-open"></i>
-    </div>
+    </span>
     <h2 class="card__title">노트</h2>
-  </div>
+  </a>
 
-  <div class="card" onclick="location.href = 'apps/'">
-    <div class="card__icon">
+  <a class="card" href="{{ get_url(path='apps/') }}">
+    <span class="card__icon" aria-hidden="true">
       <i data-lucide="app-window"></i>
-    </div>
+    </span>
     <h2 class="card__title">앱</h2>
-  </div>
+  </a>
 
-  <div class="card" onclick="location.href = 'fonts/'">
-    <div class="card__icon">
+  <a class="card" href="{{ get_url(path='fonts/') }}">
+    <span class="card__icon" aria-hidden="true">
       <i data-lucide="type"></i>
-    </div>
+    </span>
     <h2 class="card__title">폰트</h2>
-  </div>
+  </a>
 </div>
 {% endblock content %}
