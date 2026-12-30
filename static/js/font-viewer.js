@@ -23,7 +23,8 @@ const emojiPanel = document.getElementById("emoji-panel");
 
 let currentFontFamily = initialFontFamily;
 let currentWeight = getActiveWeight();
-let currentEmojiMode = "color";
+let preferredEmojiMode = "color";
+let previewSizeEdited = false;
 let currentFontStyle = "standard";
 let currentWidthStyle = getActiveWidthStyle();
 let isBrowseLoaded = false;
@@ -221,6 +222,14 @@ function getGlyphDataFileName() {
   return typeof glyphDataFile === "string" && glyphDataFile ? glyphDataFile : getGlyphFileName();
 }
 
+function usesMona10Emoji() {
+  return isMonaFont && (currentFontFamily === "Mona10" || currentFontFamily === "MonaS10");
+}
+
+function getEmojiMode() {
+  return usesMona10Emoji() ? "color" : preferredEmojiMode;
+}
+
 function getFontStack() {
   const displayFontFamily = getDisplayFontFamily();
   let finalStack = `'${displayFontFamily}', ${currentWidthStyle === "mono" ? "monospace" : "sans-serif"}`;
@@ -230,9 +239,11 @@ function getFontStack() {
 
     if (currentFontFamily.includes("8x12")) numFont = '"Num8"';
     else if (currentFontFamily.includes("10x12")) numFont = '"Num10x12"';
-    else if (currentFontFamily.includes("10")) numFont = '"Num10"';
+    else if (usesMona10Emoji()) numFont = '"Num10"';
 
-    const emojiFont = currentEmojiMode === "mono" ? '"Mona12 Emoji"' : '"Mona12 Color Emoji"';
+    const emojiFont = usesMona10Emoji()
+      ? '"Mona10 Color Emoji"'
+      : getEmojiMode() === "mono" ? '"Mona12 Emoji"' : '"Mona12 Color Emoji"';
 
     finalStack = `${numFont}, ${emojiFont}, '${displayFontFamily}', "Mona12 Text KR", sans-serif`;
   }
@@ -241,6 +252,22 @@ function getFontStack() {
 }
 
 function updateFontStack() {
+  if (emojiButtons) {
+    for (const button of emojiButtons.querySelectorAll("[data-mode]")) {
+      const active = button.dataset.mode === getEmojiMode();
+      button.disabled = usesMona10Emoji() && button.dataset.mode === "mono";
+      button.title = button.disabled ? "모나10은 아직 컬러 이모지만 지원합니다." : "";
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    }
+  }
+
+  if (isMonaFont && !previewSizeEdited && tester && sizeInput && sizeVal) {
+    sizeInput.value = usesMona10Emoji() ? "20" : "24";
+    sizeVal.textContent = sizeInput.value + "px";
+    tester.style.fontSize = sizeVal.textContent;
+  }
+
   const finalStack = getFontStack();
   const displayFontFamily = getDisplayFontFamily();
 
@@ -494,7 +521,8 @@ function createEmojiCell(item) {
   glyph.className = "glyph-cell__glyph";
   glyph.style.fontFamily = getFontStack();
   glyph.style.fontWeight = currentWeight;
-  glyph.textContent = currentEmojiMode === "mono" ? toTextEmoji(item.char) : item.char;
+  if (isMonaFont) glyph.style.fontSize = usesMona10Emoji() ? "20px" : "24px";
+  glyph.textContent = getEmojiMode() === "mono" ? toTextEmoji(item.char) : item.char;
 
   if (item.name) {
     const meta = document.createElement("span");
@@ -635,6 +663,7 @@ async function refreshBrowseData() {
 
 if (sizeInput) {
   sizeInput.addEventListener("input", (e) => {
+    previewSizeEdited = true;
     tester.style.fontSize = e.target.value + "px";
     sizeVal.textContent = e.target.value + "px";
   });
@@ -713,16 +742,8 @@ if (fontStyleButtons) {
 if (emojiButtons) {
   emojiButtons.addEventListener("click", async (e) => {
     const btn = e.target.closest(".toggle-btn");
-    if (!btn) return;
-
-    emojiButtons.querySelectorAll(".toggle-btn").forEach((button) => {
-      button.classList.remove("active");
-      button.setAttribute("aria-pressed", "false");
-    });
-
-    btn.classList.add("active");
-    btn.setAttribute("aria-pressed", "true");
-    currentEmojiMode = btn.dataset.mode;
+    if (!btn || btn.disabled) return;
+    preferredEmojiMode = btn.dataset.mode;
 
     updateFontStack();
     await refreshBrowseData();
